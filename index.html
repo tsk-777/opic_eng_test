@@ -1,0 +1,2571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPIc 6-6 Mock Practice</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #66788a;
+      --line: #cfd8e3;
+      --panel: #f7fafc;
+      --paper: #ffffff;
+      --blue: #2f6fb0;
+      --blue-dark: #214e7e;
+      --teal: #16827a;
+      --amber: #b66d18;
+      --danger: #b42318;
+      --shadow: 0 14px 34px rgba(31, 41, 51, .14);
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
+      background:
+        linear-gradient(90deg, rgba(47, 111, 176, .08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(47, 111, 176, .06) 1px, transparent 1px),
+        #eef3f8;
+      background-size: 42px 42px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      transform: none;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .topbar {
+      background: linear-gradient(#fefefe, #e9eff6);
+      border-bottom: 1px solid #9fb1c2;
+      box-shadow: 0 1px 0 #fff inset;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border: 1px solid rgba(0, 0, 0, .12);
+      border-radius: 50%;
+      font-weight: 700;
+      letter-spacing: 0;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: #d9e4ef;
+      border: 1px solid #b5c5d4;
+      border-radius: 6px;
+    }
+
+    .mode-tab {
+      min-height: 34px;
+      padding: 0 12px;
+      color: #254661;
+      background: transparent;
+      border-color: transparent;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mode-tab.active {
+      color: #fff;
+      background: linear-gradient(#337bbd, #245b91);
+      border-color: #1d4d7d;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset;
+    }
+
+    .main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .view {
+      display: none;
+      animation: rise .22s ease both;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exam-shell {
+      min-height: calc(100vh - 94px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--paper);
+      border: 1px solid #95aabd;
+      box-shadow: var(--shadow);
+    }
+
+    .exam-status {
+      display: grid;
+      grid-template-columns: 220px 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 8px 14px;
+      background: linear-gradient(#f8fbff, #dfe9f3);
+      border-bottom: 1px solid #a9bacb;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .progress-rail {
+      height: 12px;
+      overflow: hidden;
+      background: #c8d4df;
+      border: 1px solid #a5b6c4;
+      border-radius: 999px;
+      box-shadow: 0 1px 1px rgba(255, 255, 255, .75) inset;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      transition: width .2s ease;
+    }
+
+    .timer {
+      min-width: 138px;
+      padding: 7px 10px;
+      text-align: center;
+      color: #fff;
+      background: #2c4257;
+      border: 1px solid #203140;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      min-height: 560px;
+    }
+
+    .avatar-panel {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.82), rgba(238,247,250,.92)),
+        repeating-linear-gradient(45deg, rgba(47,111,176,.08) 0 2px, transparent 2px 12px);
+      border-right: 1px solid #b7c6d4;
+    }
+
+    .avatar-card {
+      display: grid;
+      place-items: center;
+      min-height: 322px;
+      background: radial-gradient(circle at 50% 35%, #fdfefe 0 28%, #d9edf0 29% 70%, #b9d4de 100%);
+      border: 1px solid #a9bacb;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 0 rgba(255, 255, 255, .65) inset;
+    }
+
+    .ava {
+      width: 176px;
+      height: 250px;
+      position: relative;
+    }
+
+    .ava::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      width: 86px;
+      height: 96px;
+      transform: translateX(-50%);
+      background: #f6d8bd;
+      border: 2px solid #936d55;
+      border-radius: 48% 48% 44% 44%;
+      box-shadow:
+        -28px -7px 0 -18px #7a5b45,
+        28px -7px 0 -18px #7a5b45,
+        0 -18px 0 -9px #4b3f36;
+    }
+
+    .ava::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 140px;
+      height: 142px;
+      transform: translateX(-50%);
+      background:
+        linear-gradient(90deg, transparent 0 45%, #d8e9f7 45% 55%, transparent 55%),
+        linear-gradient(145deg, #456e91, #203f5f);
+      border: 2px solid #1f3349;
+      border-radius: 46px 46px 12px 12px;
+    }
+
+    .face {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 58px;
+      width: 44px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-top: 5px dotted #26323c;
+      border-bottom: 2px solid #a86865;
+    }
+
+    .speech-note {
+      padding: 12px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid #bdd0df;
+      border-radius: var(--radius);
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      color: #334e68;
+      line-height: 1.5;
+    }
+
+    .content-panel {
+      min-width: 0;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,252,.96)),
+        linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), #d2dce6 calc(100% - 1px));
+    }
+
+    .screen-title {
+      margin: 0 0 6px;
+      color: #1d3f5e;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .screen-copy {
+      max-width: 760px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      background: #fff8eb;
+      border: 1px solid #e7bc72;
+      border-left: 5px solid var(--amber);
+      border-radius: 4px;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .survey-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .survey-group {
+      padding: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .survey-group h3 {
+      margin: 0 0 10px;
+      color: #243b53;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 15px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      align-items: start;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .check-row:hover {
+      background: #f2f7fb;
+      border-color: #d6e2ed;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      margin: 1px 0 0;
+      accent-color: var(--blue);
+    }
+
+    .assessment-row {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .assessment-option {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .assessment-option input {
+      margin-top: 2px;
+      accent-color: var(--blue);
+    }
+
+    .question-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 430px;
+      background: #fff;
+      border: 1px solid #aab9c7;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 0 #fff inset;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: linear-gradient(#f8fbff, #e3edf7);
+      border-bottom: 1px solid #b8c7d6;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+    }
+
+    .question-kicker {
+      color: var(--blue-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .question-topic {
+      padding: 5px 8px;
+      color: #24445d;
+      background: #eef6f7;
+      border: 1px solid #c8dfe2;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .question-body {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      padding: 28px;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.45;
+      color: #142f43;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+    }
+
+    .pill {
+      padding: 6px 9px;
+      color: #3b5268;
+      background: #f0f4f8;
+      border: 1px solid #d7e0e8;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .question-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #f6f8fa;
+      border-top: 1px solid #d1dce6;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+    }
+
+    .listen-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #536b7f;
+      font-size: 12px;
+    }
+
+    .listen-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #8ba6bd;
+      box-shadow: 18px 0 0 #c1cfdb;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 0 14px;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(#367ec0, #245b92);
+      border-color: #1d4d7d;
+    }
+
+    .btn-secondary {
+      color: #263f56;
+      background: linear-gradient(#fff, #e9eef3);
+      border-color: #aebfce;
+    }
+
+    .btn-warn {
+      color: #fff;
+      background: linear-gradient(#c37b25, #955713);
+      border-color: #7a450d;
+    }
+
+    .exam-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      color: #516578;
+      background: #edf2f7;
+      border-top: 1px solid #b8c7d6;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 12px;
+    }
+
+    .combo-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: min(100%, 650px);
+    }
+
+    .combo-chip {
+      min-height: 8px;
+      background: #c8d4df;
+      border-radius: 999px;
+    }
+
+    .combo-chip.active {
+      background: var(--teal);
+    }
+
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      min-height: calc(100vh - 98px);
+    }
+
+    .practice-panel,
+    .practice-question {
+      background: #fff;
+      border: 1px solid #95aabd;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .practice-panel {
+      padding: 16px;
+    }
+
+    .practice-panel h2,
+    .practice-question h2 {
+      margin: 0 0 12px;
+      color: #1d3f5e;
+      font-size: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #314b61;
+    }
+
+    .select {
+      min-height: 40px;
+      padding: 0 10px;
+      color: #1f2933;
+      background: #fff;
+      border: 1px solid #aebfce;
+      border-radius: 4px;
+    }
+
+    .practice-question {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    .practice-question .question-body {
+      align-content: center;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 6px;
+      padding-left: 18px;
+      margin: 12px 0 0;
+      color: #536b7f;
+      font-family: "Noto Sans KR", Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .source-list a {
+      color: #245b92;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 880px) {
+      .topbar-inner,
+      .exam-status,
+      .question-footer,
+      .exam-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .topbar-inner {
+        display: grid;
+      }
+
+      .mode-tabs {
+        width: 100%;
+      }
+
+      .mode-tab {
+        flex: 1;
+      }
+
+      .exam-status {
+        grid-template-columns: 1fr;
+      }
+
+      .stage,
+      .practice-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-panel {
+        min-height: auto;
+        border-right: 0;
+        border-bottom: 1px solid #b7c6d4;
+      }
+
+      .avatar-card {
+        min-height: 220px;
+      }
+
+      .ava {
+        transform: scale(.72);
+      }
+
+      .survey-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-text {
+        font-size: 22px;
+      }
+
+      .combo-map {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .main {
+        padding: 10px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+      }
+
+      .screen-title {
+        font-size: 23px;
+      }
+
+      .content-panel,
+      .question-body {
+        padding: 16px;
+      }
+
+      .question-text {
+        font-size: 19px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <h1 class="brand-title">OPIc 6-6 Mock Practice</h1>
+            <p class="brand-subtitle">Background Survey 기반 15문항 실전형 말하기 연습</p>
+          </div>
+        </div>
+        <nav class="mode-tabs" aria-label="mode">
+          <button class="mode-tab active" type="button" data-mode="mock">Mock Test</button>
+          <button class="mode-tab" type="button" data-mode="practice">Practice Mode</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="mockView" class="view active">
+        <div class="exam-shell">
+          <div class="exam-status">
+            <div class="step-label" id="stepLabel">Step 1 Background Survey</div>
+            <div class="progress-rail" aria-label="progress">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="timer" id="timerLabel">Total 00:00</div>
+            <div class="timer" id="questionTimerLabel">Question 00:00</div>
+          </div>
+
+          <div class="stage">
+            <aside class="avatar-panel">
+              <div class="avatar-card" aria-label="Ava visual placeholder">
+                <div class="ava"><div class="face"></div></div>
+              </div>
+              <div class="speech-note">
+                Ava 음성 읽기와 녹음 기능은 의도적으로 제외했습니다. 화면의 질문을 보고 실제 시험처럼 바로 말로 답해보세요.
+              </div>
+            </aside>
+
+            <section class="content-panel" id="surveyScreen">
+              <h2 class="screen-title">Background Survey</h2>
+              <p class="screen-copy">
+                실제 시험처럼 관심사와 생활 배경을 고르면, 선택 주제 3세트와 돌발/롤플레이/어드밴스 세트가 섞인 15문항이 생성됩니다.
+              </p>
+              <div class="notice">
+                공개 자료와 수험 후기를 바탕으로 유형을 재구성한 연습용 문제입니다. 실제 시험 문제 원문을 복제한 자료는 아니며, 고난도 6-6 답변 연습에 맞게 질문을 길고 구체적으로 만들었습니다.
+              </div>
+              <div class="survey-grid" id="surveyGrid"></div>
+            </section>
+
+            <section class="content-panel hidden" id="assessmentScreen">
+              <h2 class="screen-title">Self Assessment</h2>
+              <p class="screen-copy">
+                난이도 6-6 연습을 위해 처음 난이도와 재조정 난이도를 모두 6으로 고정합니다. 아래 문항은 시험 전 자기 평가 화면 분위기를 재현하기 위한 단계입니다.
+              </p>
+              <div class="assessment-row">
+                <label class="assessment-option">
+                  <input type="radio" name="assessment" value="4">
+                  <span>일상적인 주제에 대해 문장 단위로 설명할 수 있지만, 복잡한 의견이나 긴 이야기는 아직 부담스럽다.</span>
+                </label>
+                <label class="assessment-option">
+                  <input type="radio" name="assessment" value="5">
+                  <span>친숙한 주제라면 경험, 비교, 문제 해결을 연결해서 비교적 길게 말할 수 있다.</span>
+                </label>
+                <label class="assessment-option">
+                  <input type="radio" name="assessment" value="6" checked>
+                  <span>추상적인 이슈, 사회 변화, 장단점, 해결책까지 말할 수 있고 예상 밖 질문에도 이야기를 확장할 수 있다.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="content-panel hidden" id="questionScreen">
+              <div class="question-card">
+                <div class="question-header">
+                  <div class="question-kicker" id="questionKicker">Question 1 of 15</div>
+                  <div class="question-topic" id="questionTopic">Self Introduction</div>
+                </div>
+                <div class="question-body">
+                  <p class="question-text" id="questionText"></p>
+                  <div class="question-meta">
+                    <span class="pill" id="questionType">Warm-up</span>
+                    <span class="pill" id="questionSource">Fixed opener</span>
+                    <span class="pill">Difficulty 6-6</span>
+                  </div>
+                </div>
+                <div class="question-footer">
+                  <div class="listen-box" title="No audio in this practice page">
+                    <span class="listen-dot"></span>
+                    <span>Question text only · Speak aloud on your own</span>
+                  </div>
+                  <div class="actions">
+                    <button class="btn btn-secondary" type="button" id="restartBtn">Restart</button>
+                    <button class="btn btn-secondary" type="button" id="prevBtn">Previous</button>
+                    <button class="btn btn-secondary" type="button" id="questionTimerBtn">Start Q Timer</button>
+                    <button class="btn btn-warn" type="button" id="skipBtn">Skip</button>
+                    <button class="btn btn-primary" type="button" id="nextBtn">Next Question</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-panel hidden" id="resultScreen">
+              <h2 class="screen-title">Mock Test Complete</h2>
+              <p class="screen-copy">
+                15문항을 모두 훑었습니다. 같은 서베이로 다시 만들거나, Practice Mode에서 약한 주제만 따로 뽑아 반복할 수 있습니다.
+              </p>
+              <div class="notice" id="summaryBox"></div>
+              <div class="actions">
+                <button class="btn btn-secondary" type="button" id="reviewBtn">Review Questions</button>
+                <button class="btn btn-primary" type="button" id="newSetBtn">Generate New Set</button>
+              </div>
+            </section>
+          </div>
+
+          <footer class="exam-footer">
+            <div class="combo-map" aria-label="combo map">
+              <span class="combo-chip" id="combo1"></span>
+              <span class="combo-chip" id="combo2"></span>
+              <span class="combo-chip" id="combo3"></span>
+              <span class="combo-chip" id="combo4"></span>
+              <span class="combo-chip" id="combo5"></span>
+            </div>
+            <div>Q1 Self Intro · Q2-10 Topic Combos · Q11-13 Role Play · Q14-15 Advanced</div>
+          </footer>
+
+          <div class="exam-footer">
+            <div>Research notes</div>
+            <ol class="source-list">
+              <li><a href="https://www.opic.or.kr/opics/servlet/controller.opic.site.about.AboutServlet?p_process=move-introduce-opic" target="_blank" rel="noreferrer">OPIc official process</a></li>
+              <li><a href="https://www.actfl.org/assessments/postsecondary-assessments/oral-proficiency-interview-computer-opic" target="_blank" rel="noreferrer">ACTFL OPIc format</a></li>
+              <li><a href="https://mansour.tistory.com/entry/%EC%98%A4%ED%94%BD-%EB%82%9C%EC%9D%B4%EB%8F%84" target="_blank" rel="noreferrer">6-6 question flow summary</a></li>
+              <li><a href="https://pepper-day.tistory.com/43" target="_blank" rel="noreferrer">Recent 6-6 test-taker topic examples</a></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="practiceView" class="view">
+        <div class="practice-layout">
+          <aside class="practice-panel">
+            <h2>Practice Mode</h2>
+            <label class="field">
+              Topic
+              <select class="select" id="practiceTopic"></select>
+            </label>
+            <label class="field">
+              Question Type
+              <select class="select" id="practiceType">
+                <option value="any">Any type</option>
+                <option value="description">Description</option>
+                <option value="routine">Routine / Habit</option>
+                <option value="comparison">Comparison</option>
+                <option value="past">Past Experience</option>
+                <option value="roleplay">Role Play</option>
+                <option value="advanced">Advanced Issue</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="button" id="practiceGenerate">Random Question</button>
+            <div class="notice" style="margin-top: 16px;">
+              특정 주제만 골라서 무작위 질문을 뽑습니다. 답변 녹음 없이 화면을 보고 바로 말하는 용도입니다.
+            </div>
+          </aside>
+
+          <section class="practice-question">
+            <div class="question-header">
+              <div class="question-kicker" id="practiceKicker">Topic Drill</div>
+              <div class="question-topic" id="practiceTopicLabel">Random</div>
+            </div>
+            <div class="question-body">
+              <p class="question-text" id="practiceQuestionText"></p>
+              <div class="question-meta">
+                <span class="pill" id="practiceQuestionType">Any type</span>
+                <span class="pill">Difficulty 6-6</span>
+              </div>
+            </div>
+            <div class="question-footer">
+              <div class="listen-box">
+                <span class="listen-dot"></span>
+                <span>Read silently · Answer aloud</span>
+              </div>
+              <button class="btn btn-primary" type="button" id="practiceNext">Another One</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const surveyGroups = [
+      {
+        name: "1. 현재 귀하는 어느 분야에 종사하고 계십니까?",
+        type: "radio",
+        required: true,
+        items: [
+          ["business", "사업/회사"],
+          ["housework", "가사"],
+          ["teacher", "교사/교육자"],
+          ["nowork", "일 경험 없음"]
+        ]
+      },
+      {
+        name: "2. 현재 귀하는 학생이십니까?",
+        type: "radio",
+        required: true,
+        items: [
+          ["student_yes", "네"],
+          ["student_no", "아니요"]
+        ]
+      },
+      {
+        name: "3. 현재 귀하는 어디에 살고 계십니까?",
+        type: "radio",
+        required: true,
+        items: [
+          ["live_alone", "독신자로서 개인주택이나 아파트에 거주"],
+          ["live_roommate", "친구나 룸메이트와 함께 주택이나 아파트에 거주"],
+          ["live_family", "가족과 함께 주택이나 아파트에 거주"],
+          ["live_dorm", "학교 기숙사"],
+          ["live_barracks", "군대 막사"]
+        ]
+      },
+      {
+        name: "4. 귀하는 여가활동으로 주로 무엇을 하십니까? (두 개 이상 선택)",
+        type: "checkbox",
+        items: [
+          ["movies", "영화보기"],
+          ["clubs", "클럽가기"],
+          ["performances", "공연보기"],
+          ["concerts", "콘서트보기"],
+          ["museums", "박물관가기"],
+          ["parks", "공원가기"],
+          ["tv", "TV시청"],
+          ["shopping", "쇼핑하기"],
+          ["camping", "캠핑가기"],
+          ["beach", "해변가기"],
+          ["watchsports", "스포츠 관람"],
+          ["kidsports", "자녀들의 운동 시합 관람"],
+          ["coaching", "운동 지도하기"],
+          ["games", "게임하기"],
+          ["realitytv", "리얼리티 방송 시청"],
+          ["homeworkhelp", "자녀의 학교 숙제 돕기"],
+          ["homeimprovement", "주거 개선"],
+          ["carmaintenance", "승용차 정비하기"],
+          ["cafes", "커피전문점 가기"],
+          ["volunteer", "봉사활동가기"],
+          ["sns", "SNS에 글올리기"],
+          ["cookingtv", "요리 관련 프로 시청"]
+        ]
+      },
+      {
+        name: "5. 귀하의 취미나 관심사는 무엇입니까? (한 개 이상 선택)",
+        type: "checkbox",
+        items: [
+          ["readchild", "아이에게 책 읽어주기"],
+          ["groupsinging", "그룹으로 노래부르기"],
+          ["drawing", "그림그리기"],
+          ["gardening", "정원가꾸기"],
+          ["music", "음악감상하기"],
+          ["dancelesson", "댄스 교습하기"],
+          ["sewing", "바느질, 자수놓기"],
+          ["knitting", "뜨개질하기"],
+          ["instrument", "악기 연주하기"],
+          ["dancing", "춤추기"],
+          ["pets", "애완동물 기르기"],
+          ["reading", "독서"],
+          ["solosinging", "혼자 노래하기"],
+          ["writing", "글쓰기"],
+          ["cooking", "요리하기"]
+        ]
+      },
+      {
+        name: "6. 귀하는 주로 어떤 운동을 즐기십니까? (한 개 이상 선택)",
+        type: "checkbox",
+        items: [
+          ["basketball", "농구"],
+          ["baseball", "야구/소프트볼"],
+          ["soccer", "축구"],
+          ["football", "미식축구"],
+          ["rugby", "럭비"],
+          ["icehockey", "아이스하키"],
+          ["hockey", "하키"],
+          ["cricket", "크리켓"],
+          ["golf", "골프"],
+          ["volleyball", "배구"],
+          ["tennis", "테니스"],
+          ["badminton", "배드민턴"],
+          ["tabletennis", "탁구"],
+          ["swimming", "수영"],
+          ["cycling", "자전거"],
+          ["motorcycle", "오토바이"],
+          ["scuba", "스쿠버다이빙/스노클"],
+          ["skiing", "스키/스노우보드"],
+          ["waterski", "수상스키"],
+          ["iceskate", "아이스스케이트"],
+          ["inlineskate", "인라인 스케이트"],
+          ["horseback", "승마"],
+          ["jogging", "조깅"],
+          ["walking", "걷기"],
+          ["martialarts", "격투기"],
+          ["yoga", "요가"],
+          ["hiking", "하이킹/트래킹"],
+          ["fishing", "낚시"],
+          ["boating", "보트타기"],
+          ["gym", "헬스"],
+          ["gymnastics", "체조"],
+          ["nosports", "운동을 전혀 하지 않음"]
+        ]
+      },
+      {
+        name: "7. 귀하는 어떤 휴가나 출장을 다녀온 경험이 있습니까? (한 개 이상 선택)",
+        type: "checkbox",
+        items: [
+          ["business_domestic", "국내출장"],
+          ["domestic", "국내여행"],
+          ["business_overseas", "해외출장"],
+          ["overseas", "해외여행"],
+          ["homevacation", "집에서 보내는 휴가"]
+        ]
+      }
+    ];
+
+    const topicAliases = {
+      business: "work",
+      housework: "home",
+      teacher: "school",
+      nowork: "home",
+      student_yes: "school",
+      student_no: "work",
+      live_alone: "home",
+      live_roommate: "home",
+      live_family: "family",
+      live_dorm: "school",
+      live_barracks: "home",
+      clubs: "bars",
+      museums: "performances",
+      tv: "movies",
+      camping: "hiking",
+      watchsports: "gym",
+      kidsports: "family",
+      coaching: "gym",
+      realitytv: "movies",
+      homeworkhelp: "school",
+      homeimprovement: "home",
+      carmaintenance: "technology",
+      volunteer: "publicplaces",
+      sns: "internet",
+      cookingtv: "cooking",
+      readchild: "reading",
+      groupsinging: "music",
+      drawing: "publicplaces",
+      gardening: "home",
+      dancelesson: "music",
+      sewing: "home",
+      knitting: "home",
+      instrument: "music",
+      dancing: "music",
+      pets: "family",
+      solosinging: "music",
+      writing: "reading",
+      basketball: "gym",
+      baseball: "gym",
+      soccer: "gym",
+      football: "gym",
+      rugby: "gym",
+      icehockey: "gym",
+      hockey: "gym",
+      cricket: "gym",
+      golf: "walking",
+      volleyball: "gym",
+      tennis: "gym",
+      badminton: "gym",
+      tabletennis: "gym",
+      motorcycle: "transportation",
+      scuba: "swimming",
+      skiing: "hiking",
+      waterski: "swimming",
+      iceskate: "gym",
+      inlineskate: "cycling",
+      horseback: "gym",
+      martialarts: "gym",
+      yoga: "gym",
+      fishing: "beach",
+      boating: "beach",
+      gymnastics: "gym",
+      business_domestic: "domestic",
+      business_overseas: "overseas"
+    };
+
+    const topics = {
+      home: {
+        label: "Home",
+        source: "Survey",
+        description: [
+          "Tell me about the place where you live now. Describe the rooms, the atmosphere, and the part of your home that feels most comfortable to you.",
+          "Describe your favorite piece of furniture or object at home. What does it look like, where is it, and why is it meaningful to you?"
+        ],
+        routine: [
+          "What do you usually do at home after a long day? Give me a detailed picture of your routine from the moment you walk in.",
+          "When you spend a day off at home, how does your day usually unfold? Include small details that make the day feel relaxing."
+        ],
+        comparison: [
+          "Compare the home you live in now with the place where you lived when you were younger. What has changed the most?",
+          "How have people's homes in your country changed over the past few years? Talk about lifestyle, technology, and space."
+        ],
+        past: [
+          "Tell me about a memorable problem you had at home, such as something breaking or a sudden repair. What happened and how did you deal with it?",
+          "Describe a time when you changed your room or home in a way that made life better. What led to that change?"
+        ],
+        advanced: [
+          "Some people say that smaller homes are becoming normal because of high housing costs. What are the advantages and disadvantages of this trend?",
+          "In your opinion, how will homes in large cities change in the next ten years, and what problems might people face?"
+        ],
+        roleplay: [
+          "You are calling a landlord because you want to rent a small apartment. Ask three or four questions about the place, the neighborhood, and the contract.",
+          "You borrowed a friend's tool to fix something at home, but you damaged it. Call your friend, explain the situation, and suggest a solution."
+        ]
+      },
+      neighborhood: {
+        label: "Neighborhood",
+        source: "Survey",
+        description: [
+          "Describe your neighborhood in detail. What can people see, hear, and do there?",
+          "Tell me about a place in your neighborhood that you visit often. Why do you go there?"
+        ],
+        routine: [
+          "What do you usually do when you walk around your neighborhood? Describe your route and the places you pass.",
+          "How do people in your neighborhood usually spend weekends?"
+        ],
+        comparison: [
+          "Compare your current neighborhood with one you lived in or visited before. Which one fits your lifestyle better?",
+          "How has your neighborhood changed over time? Talk about buildings, shops, traffic, or the people there."
+        ],
+        past: [
+          "Tell me about a memorable experience you had in your neighborhood.",
+          "Describe a time when something unexpected happened near your home."
+        ],
+        advanced: [
+          "Many neighborhoods are becoming more commercial and crowded. What effects does this have on residents?",
+          "What should local governments do to make neighborhoods safer and more livable?"
+        ],
+        roleplay: [
+          "You are new to a neighborhood and need information from a neighbor. Ask questions about shops, transportation, and safety.",
+          "There is too much noise near your apartment. Call a building manager, explain the issue, and propose a solution."
+        ]
+      },
+      family: {
+        label: "Family",
+        source: "Survey",
+        description: [
+          "Tell me about your family or the people you are close to. What are they like?",
+          "Describe a family member who has influenced you. What kind of person is he or she?"
+        ],
+        routine: [
+          "What do you usually do when you spend time with family?",
+          "How does your family usually celebrate important days or holidays?"
+        ],
+        comparison: [
+          "Compare the way families spend time together now with the way they did in the past.",
+          "How are family responsibilities different for younger and older generations?"
+        ],
+        past: [
+          "Tell me about a memorable family gathering or event.",
+          "Describe a time when a family member helped you through a difficult situation."
+        ],
+        advanced: [
+          "Some adults continue living with their parents for economic reasons. What are the pros and cons of this situation?",
+          "How do modern work schedules affect family relationships?"
+        ],
+        roleplay: [
+          "You want to plan a family dinner at a restaurant. Call the restaurant and ask questions about seating, menu options, and reservations.",
+          "You promised to attend a family event but cannot make it. Call a relative, explain the problem, and suggest another plan."
+        ]
+      },
+      work: {
+        label: "Work",
+        source: "Survey",
+        description: [
+          "Describe a typical workplace in your country. Talk about the environment, schedule, and how people communicate.",
+          "Tell me about the kind of job or work environment that suits you best."
+        ],
+        routine: [
+          "What does a normal workday look like for many office workers in your country?",
+          "How do people usually relax or take breaks during work?"
+        ],
+        comparison: [
+          "Compare workplaces today with workplaces in the past. What has changed because of technology or culture?",
+          "How is remote work different from working in an office?"
+        ],
+        past: [
+          "Tell me about your first work experience or a memorable task you had to complete.",
+          "Describe a difficult work-related problem and how you handled it."
+        ],
+        advanced: [
+          "Many companies are adopting flexible schedules and remote work. What impact does this have on productivity and teamwork?",
+          "Do you think automation will improve people's work lives or create more stress? Support your opinion."
+        ],
+        roleplay: [
+          "You want to ask a manager about a new project. Ask questions about deadlines, responsibilities, and expectations.",
+          "You missed an important meeting because of a sudden problem. Call your coworker, explain what happened, and suggest how to catch up."
+        ]
+      },
+      school: {
+        label: "School",
+        source: "Survey",
+        description: [
+          "Describe a school you attended. What did the campus, classrooms, and atmosphere look like?",
+          "Tell me about a teacher or class that you remember clearly."
+        ],
+        routine: [
+          "What was your usual daily routine when you were a student?",
+          "How do students in your country usually prepare for important exams?"
+        ],
+        comparison: [
+          "Compare school life now with school life when you were younger.",
+          "How has technology changed the way students learn?"
+        ],
+        past: [
+          "Tell me about a memorable school project or presentation.",
+          "Describe a time when you had a problem at school and how you solved it."
+        ],
+        advanced: [
+          "Some people think online classes are as effective as in-person classes. Do you agree or disagree?",
+          "What should schools do to prepare students for a rapidly changing job market?"
+        ],
+        roleplay: [
+          "You need information about a course you want to take. Call the school office and ask questions.",
+          "You missed a class and need help from a classmate. Explain the situation and ask for notes or advice."
+        ]
+      },
+      movies: {
+        label: "Movies",
+        source: "Survey",
+        description: [
+          "Tell me about the kinds of movies you enjoy. Describe the stories, actors, or style you usually like.",
+          "Describe a movie theater or streaming experience you remember well."
+        ],
+        routine: [
+          "How do you usually choose a movie to watch? Walk me through your process.",
+          "When and where do you usually watch movies?"
+        ],
+        comparison: [
+          "Compare watching movies at home with watching them in a theater.",
+          "How have movie-watching habits changed because of streaming platforms?"
+        ],
+        past: [
+          "Tell me about the most memorable movie you watched recently.",
+          "Describe a time when you watched a movie with someone and had a strong reaction to it."
+        ],
+        advanced: [
+          "Do you think streaming services are helping or hurting the film industry? Explain your view.",
+          "Some movies influence social attitudes. Give your opinion and an example."
+        ],
+        roleplay: [
+          "Call a movie theater and ask about showtimes, seats, discounts, and parking.",
+          "You booked the wrong movie ticket online. Call customer service, explain the issue, and ask for a solution."
+        ]
+      },
+      concerts: {
+        label: "Concerts",
+        source: "Survey",
+        description: [
+          "Describe the kind of concert you like to attend. What is the atmosphere like?",
+          "Tell me about a concert venue you know or have visited."
+        ],
+        routine: [
+          "What do you usually do before and after going to a concert?",
+          "How do you decide which concerts are worth attending?"
+        ],
+        comparison: [
+          "Compare live concerts with listening to music online.",
+          "How has the concert experience changed because of phones and social media?"
+        ],
+        past: [
+          "Tell me about a memorable concert or live music event you attended.",
+          "Describe a time when something unexpected happened at a concert."
+        ],
+        advanced: [
+          "Concert tickets are becoming more expensive in many places. Why do you think this is happening, and what should fans do?",
+          "Do large music events bring more benefits or problems to a city?"
+        ],
+        roleplay: [
+          "Call a ticket office and ask about a concert's seats, prices, entry rules, and refund policy.",
+          "You cannot attend a concert after buying tickets. Call your friend, explain the problem, and suggest another plan."
+        ]
+      },
+      performances: {
+        label: "Performances",
+        source: "Survey",
+        description: [
+          "Describe a performance such as a play, musical, or comedy show that you enjoy.",
+          "Tell me about a performance venue and what makes it special."
+        ],
+        routine: [
+          "How do you usually prepare when you go to see a performance?",
+          "Who do you usually go with, and what do you do afterward?"
+        ],
+        comparison: [
+          "Compare watching a live performance with watching a recorded performance.",
+          "How are traditional performances different from modern performances?"
+        ],
+        past: [
+          "Tell me about the most impressive performance you have seen.",
+          "Describe a time when a performance did not meet your expectations."
+        ],
+        advanced: [
+          "Why is it important for cities to support theaters and cultural performances?",
+          "Do you think young people are less interested in traditional performances? Explain your opinion."
+        ],
+        roleplay: [
+          "Call a theater and ask about tickets, seating, age restrictions, and the length of the show.",
+          "You arrived late for a performance and missed the beginning. Talk to a staff member and ask what options you have."
+        ]
+      },
+      parks: {
+        label: "Parks",
+        source: "Survey",
+        description: [
+          "Describe a park you like. What does it look like, and what can people do there?",
+          "Tell me about the people you usually see at parks in your area."
+        ],
+        routine: [
+          "What do you usually do when you go to a park?",
+          "How do people in your country use parks during weekends or holidays?"
+        ],
+        comparison: [
+          "Compare what children and adults usually do at parks.",
+          "How are parks today different from parks you remember from the past?"
+        ],
+        past: [
+          "Tell me about a memorable day you spent at a park.",
+          "Describe a time when the weather changed your plans at a park."
+        ],
+        advanced: [
+          "What is the biggest problem in public parks, and how should it be solved?",
+          "Do cities need more green spaces even if land is expensive? Explain your opinion."
+        ],
+        roleplay: [
+          "Call a park office and ask about opening hours, facilities, rules, and events.",
+          "You reserved a picnic area, but the space is unavailable when you arrive. Talk to the staff and suggest a solution."
+        ]
+      },
+      beach: {
+        label: "Beach",
+        source: "Survey",
+        description: [
+          "Describe a beach you like or have visited. What did it look and feel like?",
+          "Tell me about the activities people usually do at the beach."
+        ],
+        routine: [
+          "What do you usually bring and do when you go to the beach?",
+          "How do you plan a beach trip?"
+        ],
+        comparison: [
+          "Compare going to the beach in summer with going in another season.",
+          "How are quiet beaches different from popular tourist beaches?"
+        ],
+        past: [
+          "Tell me about a memorable beach trip.",
+          "Describe a problem you had at the beach and how you handled it."
+        ],
+        advanced: [
+          "Many beaches suffer from pollution and overcrowding. What can visitors and governments do?",
+          "How might climate change affect coastal areas and beach tourism?"
+        ],
+        roleplay: [
+          "Call a beach resort and ask about rooms, beach access, transportation, and safety rules.",
+          "Your beach trip was affected by bad weather. Call your friend and suggest a new plan."
+        ]
+      },
+      cafes: {
+        label: "Cafes",
+        source: "Survey",
+        description: [
+          "Describe a cafe you like. What is the interior like, and what makes it comfortable?",
+          "Tell me about your favorite drink or dessert at a cafe."
+        ],
+        routine: [
+          "What do you usually do when you spend time at a cafe?",
+          "How do you choose which cafe to visit?"
+        ],
+        comparison: [
+          "Compare local cafes with large chain cafes.",
+          "How has cafe culture changed in your country?"
+        ],
+        past: [
+          "Tell me about a memorable meeting or study session at a cafe.",
+          "Describe a time when you had a bad experience at a cafe."
+        ],
+        advanced: [
+          "Some people spend hours working in cafes. What are the benefits and problems of this trend?",
+          "Why do cafes become important social spaces in modern cities?"
+        ],
+        roleplay: [
+          "Call a cafe and ask about group seating, Wi-Fi, menu options, and reservations.",
+          "Your drink order was wrong and you are in a hurry. Talk to the staff and suggest a solution."
+        ]
+      },
+      bars: {
+        label: "Bars",
+        source: "Survey",
+        description: [
+          "Describe a bar or casual place where people go to relax.",
+          "Tell me what kind of atmosphere you prefer when you go out at night."
+        ],
+        routine: [
+          "What do people usually do when they go to bars with friends?",
+          "How do you decide where to go for a night out?"
+        ],
+        comparison: [
+          "Compare going to a bar with meeting friends at a cafe or restaurant.",
+          "How has nightlife changed in your city over the years?"
+        ],
+        past: [
+          "Tell me about a memorable night out with friends.",
+          "Describe a time when your plan for going out changed unexpectedly."
+        ],
+        advanced: [
+          "What responsibilities do businesses and customers have when alcohol is involved?",
+          "Do you think nightlife districts help cities economically, or do they create more problems?"
+        ],
+        roleplay: [
+          "Call a bar and ask about tables, music, prices, and closing time.",
+          "You made plans to meet friends at a bar, but the place is too crowded. Call your friend and suggest another option."
+        ]
+      },
+      music: {
+        label: "Music",
+        source: "Survey",
+        description: [
+          "Tell me about the kind of music you enjoy. Describe the sound, mood, and artists you like.",
+          "Describe when music matters most in your daily life."
+        ],
+        routine: [
+          "When do you usually listen to music, and what do you do while listening?",
+          "How do you discover new songs or artists?"
+        ],
+        comparison: [
+          "Compare the music you liked when you were younger with the music you like now.",
+          "How is listening to music online different from buying albums or CDs in the past?"
+        ],
+        past: [
+          "Tell me about a song connected to an important memory.",
+          "Describe a time when music changed your mood or helped you through something."
+        ],
+        advanced: [
+          "How have streaming platforms changed the way musicians make money and reach fans?",
+          "Do you think music can influence public opinion or social movements?"
+        ],
+        roleplay: [
+          "Ask a friend about a speaker or MP3 player you want to buy. Ask about price, sound quality, battery life, and where to get it.",
+          "You borrowed your friend's music device and broke it. Call your friend, explain what happened, and offer a solution."
+        ]
+      },
+      reading: {
+        label: "Reading",
+        source: "Survey",
+        description: [
+          "Tell me about the kinds of books or articles you enjoy reading.",
+          "Describe a place where you like to read."
+        ],
+        routine: [
+          "When do you usually read, and how do you choose what to read next?",
+          "How do you keep track of books or articles you want to read?"
+        ],
+        comparison: [
+          "Compare reading printed books with reading on a phone or e-reader.",
+          "How have people's reading habits changed because of short online content?"
+        ],
+        past: [
+          "Tell me about a book or article that changed your thinking.",
+          "Describe a time when you had to read something difficult and how you handled it."
+        ],
+        advanced: [
+          "Some people worry that young people read fewer long books. What effects could this have?",
+          "Should schools require students to read classic literature, or should students choose freely?"
+        ],
+        roleplay: [
+          "Call a bookstore and ask whether they have a book you need, the price, and delivery options.",
+          "You borrowed a book from a friend and lost it. Call your friend, apologize, and suggest a solution."
+        ]
+      },
+      shopping: {
+        label: "Shopping",
+        source: "Survey",
+        description: [
+          "Describe where you usually shop and what the place is like.",
+          "Tell me about an item you enjoy buying or looking for."
+        ],
+        routine: [
+          "How do you usually decide what to buy?",
+          "What is your routine when you shop online?"
+        ],
+        comparison: [
+          "Compare online shopping with shopping in physical stores.",
+          "How have shopping habits changed in your country?"
+        ],
+        past: [
+          "Tell me about a purchase that was especially satisfying or disappointing.",
+          "Describe a time when you had to return or exchange something."
+        ],
+        advanced: [
+          "What are the environmental problems caused by fast delivery and overconsumption?",
+          "Do online reviews make shopping easier, or do they create new problems?"
+        ],
+        roleplay: [
+          "Call a store and ask about a product's price, availability, warranty, and return policy.",
+          "You received the wrong item from an online store. Call customer service and ask for a solution."
+        ]
+      },
+      cooking: {
+        label: "Cooking",
+        source: "Survey",
+        description: [
+          "Describe a dish you like to cook or eat. What ingredients and flavors does it have?",
+          "Tell me about your kitchen or a place where you usually prepare food."
+        ],
+        routine: [
+          "How do you usually prepare a meal at home?",
+          "What do you do when you do not have much time to cook?"
+        ],
+        comparison: [
+          "Compare cooking at home with eating out.",
+          "How has home cooking changed because of delivery apps and convenience food?"
+        ],
+        past: [
+          "Tell me about a memorable cooking success or failure.",
+          "Describe a time when you cooked for someone else."
+        ],
+        advanced: [
+          "Do you think people are losing cooking skills because food delivery is so convenient?",
+          "How do food prices affect people's eating habits?"
+        ],
+        roleplay: [
+          "Call a cooking class and ask about the schedule, ingredients, price, and skill level.",
+          "You promised to bring food to a gathering, but something went wrong. Call the host and suggest an alternative."
+        ]
+      },
+      games: {
+        label: "Games",
+        source: "Survey",
+        description: [
+          "Tell me about a game you enjoy. What is the goal, and why is it fun?",
+          "Describe the kind of gaming environment or device you prefer."
+        ],
+        routine: [
+          "When do you usually play games, and who do you play with?",
+          "How do you choose a new game to try?"
+        ],
+        comparison: [
+          "Compare playing games alone with playing online with other people.",
+          "How are games today different from games people played years ago?"
+        ],
+        past: [
+          "Tell me about a memorable gaming experience.",
+          "Describe a time when a game was frustrating and how you reacted."
+        ],
+        advanced: [
+          "Some people say games can be educational, while others worry about addiction. What is your view?",
+          "How has the gaming industry influenced entertainment culture?"
+        ],
+        roleplay: [
+          "Ask a friend about a game console you want to buy. Ask about price, games, setup, and problems.",
+          "You cannot join an online game session you promised to attend. Call your friend and explain the situation."
+        ]
+      },
+      homevacation: {
+        label: "Vacation at Home",
+        source: "Survey",
+        description: [
+          "Describe how you spend a vacation at home. What makes it feel different from a normal day?",
+          "Tell me about your ideal stay-at-home vacation."
+        ],
+        routine: [
+          "What do you usually do first when you start a vacation at home?",
+          "How do you balance rest and small tasks during a staycation?"
+        ],
+        comparison: [
+          "Compare taking a vacation at home with traveling somewhere far away.",
+          "How has the idea of vacation changed for busy people?"
+        ],
+        past: [
+          "Tell me about a memorable vacation you spent mostly at home.",
+          "Describe a time when you had to cancel travel plans and stay home instead."
+        ],
+        advanced: [
+          "Why are staycations becoming more popular, and what does that say about modern life?",
+          "Do you think staying home can be as refreshing as traveling? Support your answer."
+        ],
+        roleplay: [
+          "Call a friend and invite them to join a relaxed stay-at-home plan. Ask about food, movies, and timing.",
+          "You planned a staycation with a friend, but your schedule changed. Call and suggest a new plan."
+        ]
+      },
+      walking: {
+        label: "Walking",
+        source: "Survey",
+        description: [
+          "Describe where you like to walk. What do you see along the way?",
+          "Tell me what makes walking enjoyable for you."
+        ],
+        routine: [
+          "When do you usually go for a walk, and how long do you walk?",
+          "What do you usually think about or listen to while walking?"
+        ],
+        comparison: [
+          "Compare walking in the city with walking in nature.",
+          "How is walking for exercise different from walking for transportation?"
+        ],
+        past: [
+          "Tell me about a memorable walk you took.",
+          "Describe a time when a walk helped you clear your mind."
+        ],
+        advanced: [
+          "Should cities be designed to encourage more walking? Explain what changes would help.",
+          "What are the health and environmental benefits of walking more often?"
+        ],
+        roleplay: [
+          "Ask a friend to join you for a walking route. Ask about time, distance, weather, and what to bring.",
+          "You planned to walk with a friend, but the weather is bad. Call and suggest a different plan."
+        ]
+      },
+      jogging: {
+        label: "Jogging",
+        source: "Survey",
+        description: [
+          "Describe where you usually jog and what the area is like.",
+          "Tell me about your jogging clothes, shoes, or equipment."
+        ],
+        routine: [
+          "What is your usual jogging routine from warm-up to cool-down?",
+          "How do you motivate yourself to jog regularly?"
+        ],
+        comparison: [
+          "Compare jogging outdoors with running on a treadmill.",
+          "How has your attitude toward exercise changed over time?"
+        ],
+        past: [
+          "Tell me about a memorable jogging experience.",
+          "Describe a time when you had difficulty while exercising."
+        ],
+        advanced: [
+          "Why do some people start exercising but fail to keep the habit?",
+          "How can communities make exercise easier and safer for residents?"
+        ],
+        roleplay: [
+          "Call a running club and ask about meeting times, pace, routes, and membership.",
+          "You signed up for a jogging event but cannot attend. Call the organizer and ask about your options."
+        ]
+      },
+      hiking: {
+        label: "Hiking",
+        source: "Survey",
+        description: [
+          "Describe a hiking trail or mountain you like.",
+          "Tell me what people usually bring when they go hiking."
+        ],
+        routine: [
+          "How do you prepare before going hiking?",
+          "What do you usually do during and after a hike?"
+        ],
+        comparison: [
+          "Compare hiking in different seasons.",
+          "How is hiking alone different from hiking with a group?"
+        ],
+        past: [
+          "Tell me about a memorable hiking trip.",
+          "Describe a time when something unexpected happened while hiking."
+        ],
+        advanced: [
+          "What problems can too many hikers cause in natural areas?",
+          "How can people enjoy hiking while protecting the environment?"
+        ],
+        roleplay: [
+          "Call a hiking center and ask about trail difficulty, weather, equipment, and safety.",
+          "Your hiking plan became unsafe because of weather. Call your group and suggest a new plan."
+        ]
+      },
+      cycling: {
+        label: "Cycling",
+        source: "Survey",
+        description: [
+          "Describe where people ride bicycles in your area.",
+          "Tell me about a bicycle or cycling route you know."
+        ],
+        routine: [
+          "What do you usually do before going cycling?",
+          "How do cyclists in your area stay safe?"
+        ],
+        comparison: [
+          "Compare cycling for exercise with cycling for transportation.",
+          "How are bike-friendly cities different from cities designed mainly for cars?"
+        ],
+        past: [
+          "Tell me about a memorable cycling experience.",
+          "Describe a time when you had a problem with a bike."
+        ],
+        advanced: [
+          "Should cities invest more in bike lanes? Explain the benefits and concerns.",
+          "What can be done to reduce conflicts between cyclists, pedestrians, and drivers?"
+        ],
+        roleplay: [
+          "Call a bike rental shop and ask about prices, safety gear, routes, and return time.",
+          "Your rental bike has a problem during a ride. Call the shop, explain it, and ask for help."
+        ]
+      },
+      swimming: {
+        label: "Swimming",
+        source: "Survey",
+        description: [
+          "Describe a swimming pool or beach where people swim.",
+          "Tell me what you like or dislike about swimming."
+        ],
+        routine: [
+          "What do you usually do before and after swimming?",
+          "How do people usually learn to swim in your country?"
+        ],
+        comparison: [
+          "Compare swimming in a pool with swimming in the ocean.",
+          "How is swimming different from other forms of exercise?"
+        ],
+        past: [
+          "Tell me about a memorable swimming experience.",
+          "Describe a time when you felt nervous or excited around water."
+        ],
+        advanced: [
+          "Why is it important for children to learn basic water safety?",
+          "How can public swimming facilities become safer and more accessible?"
+        ],
+        roleplay: [
+          "Call a swimming pool and ask about hours, fees, lanes, and lessons.",
+          "You reserved a swimming lesson but cannot attend. Call and reschedule."
+        ]
+      },
+      gym: {
+        label: "Gym",
+        source: "Survey",
+        description: [
+          "Describe a gym or fitness center you know. What equipment and atmosphere does it have?",
+          "Tell me about the kind of exercise people usually do at gyms."
+        ],
+        routine: [
+          "What would a typical gym routine look like for you or someone you know?",
+          "How do people stay motivated to keep going to the gym?"
+        ],
+        comparison: [
+          "Compare exercising at a gym with exercising at home.",
+          "How has fitness culture changed in recent years?"
+        ],
+        past: [
+          "Tell me about a memorable experience at a gym or during exercise.",
+          "Describe a time when you tried a new exercise and how it went."
+        ],
+        advanced: [
+          "Do fitness apps and wearable devices make people healthier, or do they create pressure?",
+          "Why do some people invest a lot of money in health and fitness?"
+        ],
+        roleplay: [
+          "Call a gym and ask about membership, facilities, trainers, and cancellation rules.",
+          "You signed up for a gym but the facilities are not what you expected. Talk to the manager and suggest a solution."
+        ]
+      },
+      nosports: {
+        label: "No Sports",
+        source: "Survey",
+        description: [
+          "You said you do not play sports. Tell me what you usually do instead to relax or stay healthy.",
+          "Describe the kinds of physical activities you avoid and explain why."
+        ],
+        routine: [
+          "If you do not exercise much, what does your daily routine look like?",
+          "How do you take care of your health without doing sports regularly?"
+        ],
+        comparison: [
+          "Compare people who enjoy intense exercise with people who prefer quiet relaxation.",
+          "How has your attitude toward sports changed since you were younger?"
+        ],
+        past: [
+          "Tell me about a time when you had to participate in a sport or physical activity.",
+          "Describe a memorable experience from a sports class or event."
+        ],
+        advanced: [
+          "Why do many people know exercise is important but still avoid it?",
+          "What can schools or companies do to encourage healthy habits without pressuring people?"
+        ],
+        roleplay: [
+          "A friend wants you to join a sports club. Ask questions and explain your concerns.",
+          "You agreed to join an exercise event but changed your mind. Call your friend and suggest another activity."
+        ]
+      },
+      domestic: {
+        label: "Domestic Travel",
+        source: "Survey",
+        description: [
+          "Describe a domestic travel destination you like or want to visit.",
+          "Tell me what makes traveling within your country enjoyable."
+        ],
+        routine: [
+          "How do you usually plan a domestic trip?",
+          "What do you normally do on the first day of a trip?"
+        ],
+        comparison: [
+          "Compare traveling by train, bus, and car in your country.",
+          "How is traveling domestically different from traveling overseas?"
+        ],
+        past: [
+          "Tell me about a memorable domestic trip.",
+          "Describe a problem you had while traveling and how you solved it."
+        ],
+        advanced: [
+          "How does domestic tourism affect local communities?",
+          "What should governments do to prevent overcrowding at popular travel destinations?"
+        ],
+        roleplay: [
+          "Call a travel agency and ask about a domestic tour's schedule, price, transportation, and meals.",
+          "Your train to a travel destination was canceled. Call your travel partner and suggest a new plan."
+        ]
+      },
+      overseas: {
+        label: "Overseas Travel",
+        source: "Survey",
+        description: [
+          "Describe a country you visited or would like to visit.",
+          "Tell me what you enjoy most about traveling abroad."
+        ],
+        routine: [
+          "How do you usually prepare for an overseas trip?",
+          "What do you do when you arrive in a foreign country for the first time?"
+        ],
+        comparison: [
+          "Compare traveling alone with traveling in a group.",
+          "How has overseas travel changed because of technology?"
+        ],
+        past: [
+          "Tell me about a memorable experience from an overseas trip.",
+          "Describe a time when you had communication problems while traveling."
+        ],
+        advanced: [
+          "What are the positive and negative effects of international tourism?",
+          "How should travelers behave when visiting a culture very different from their own?"
+        ],
+        roleplay: [
+          "Call an airline and ask about baggage, seat selection, meals, and schedule changes.",
+          "Your passport or luggage caused a problem during travel. Explain the situation to a staff member and ask for help."
+        ]
+      },
+      hotels: {
+        label: "Hotels",
+        source: "Survey",
+        description: [
+          "Describe the kind of hotel you prefer when traveling.",
+          "Tell me about a hotel room or lobby you remember."
+        ],
+        routine: [
+          "What do you usually check before booking a hotel?",
+          "What do you do after checking in to a hotel?"
+        ],
+        comparison: [
+          "Compare hotels with other types of accommodation.",
+          "How have hotel services changed because of online reviews and booking apps?"
+        ],
+        past: [
+          "Tell me about a memorable hotel stay.",
+          "Describe a problem you had at a hotel and how it was handled."
+        ],
+        advanced: [
+          "What makes a hotel experience truly valuable besides price?",
+          "How can hotels become more environmentally friendly without reducing guest comfort?"
+        ],
+        roleplay: [
+          "Call a hotel and ask about room types, breakfast, check-in time, and cancellation policy.",
+          "Your hotel room has a serious problem. Call the front desk, explain it, and ask for a solution."
+        ]
+      },
+      transportation: {
+        label: "Transportation",
+        source: "Survey",
+        description: [
+          "Describe the public transportation system in your city.",
+          "Tell me about a transportation method you use often."
+        ],
+        routine: [
+          "How do you usually get around on a normal day?",
+          "What do people usually do while commuting?"
+        ],
+        comparison: [
+          "Compare public transportation with driving a car.",
+          "How has transportation in your city changed over time?"
+        ],
+        past: [
+          "Tell me about a memorable commute or transportation problem.",
+          "Describe a time when you were late because of transportation."
+        ],
+        advanced: [
+          "What should cities do to reduce traffic congestion?",
+          "How might autonomous vehicles change urban life?"
+        ],
+        roleplay: [
+          "Ask a station employee about routes, fares, transfer rules, and the last train.",
+          "Your bus or train is delayed and you will miss an appointment. Call the person you are meeting and suggest a solution."
+        ]
+      },
+      restaurants: {
+        label: "Restaurants",
+        source: "Survey",
+        description: [
+          "Describe a restaurant you like. Talk about the food, atmosphere, and service.",
+          "Tell me about a dish you often order at restaurants."
+        ],
+        routine: [
+          "How do you usually choose a restaurant?",
+          "What do people in your country usually do when eating out with friends?"
+        ],
+        comparison: [
+          "Compare eating at a restaurant with ordering delivery.",
+          "How have restaurants changed because of delivery apps and online reviews?"
+        ],
+        past: [
+          "Tell me about a memorable restaurant experience.",
+          "Describe a time when something went wrong at a restaurant."
+        ],
+        advanced: [
+          "What challenges do restaurants face when food prices and labor costs rise?",
+          "Do you think tipping culture improves service or creates pressure?"
+        ],
+        roleplay: [
+          "Call a restaurant and ask about reservations, menu options, parking, and private rooms.",
+          "You made a reservation, but the restaurant cannot find it. Talk to the staff and propose a solution."
+        ]
+      },
+      recycling: {
+        label: "Recycling",
+        source: "Unexpected",
+        description: [
+          "Tell me how recycling is done where you live. Who sorts the trash, and what rules do people follow?",
+          "Describe the recycling area or system in your home, building, or neighborhood."
+        ],
+        routine: [
+          "What do you usually do when you need to throw away recyclable items?",
+          "How do people in your country learn recycling rules?"
+        ],
+        comparison: [
+          "Compare recycling now with recycling when you were younger.",
+          "How is recycling at home different from recycling in public places?"
+        ],
+        past: [
+          "Tell me about a time when recycling was confusing or inconvenient.",
+          "Describe an experience when you saw people handle trash or recycling especially well or poorly."
+        ],
+        advanced: [
+          "Some people believe recycling alone cannot solve environmental problems. Do you agree?",
+          "What policies would make recycling more effective and easier for ordinary people?"
+        ],
+        roleplay: [
+          "Ask a building manager about recycling rules, pickup times, and where to put different items.",
+          "You accidentally put trash in the wrong place. Talk to a neighbor or manager, explain it, and ask what to do."
+        ]
+      },
+      internet: {
+        label: "Internet",
+        source: "Unexpected",
+        description: [
+          "Describe how you use the internet in your daily life.",
+          "Tell me about an online service or website you use often."
+        ],
+        routine: [
+          "What is your usual routine when you go online in the morning or at night?",
+          "How do you decide whether online information is trustworthy?"
+        ],
+        comparison: [
+          "Compare the internet today with the internet people used several years ago.",
+          "How is communicating online different from meeting people face to face?"
+        ],
+        past: [
+          "Tell me about a time when the internet helped you solve a problem.",
+          "Describe an experience when an online service caused inconvenience."
+        ],
+        advanced: [
+          "What is a recent issue related to the internet, and how does it affect people's lives?",
+          "Do you think people have become too dependent on online platforms? Explain your opinion."
+        ],
+        roleplay: [
+          "Call an internet service provider and ask about plans, speed, installation, and fees.",
+          "Your internet suddenly stopped working before an important meeting. Call customer service and ask for help."
+        ]
+      },
+      technology: {
+        label: "Technology",
+        source: "Unexpected",
+        description: [
+          "Describe a technology device you use often and explain why it is useful.",
+          "Tell me about a phone app or digital tool that affects your daily life."
+        ],
+        routine: [
+          "How do you usually use your phone throughout the day?",
+          "What do you do when you buy or set up a new device?"
+        ],
+        comparison: [
+          "Compare the phone you use now with the first phone you remember using.",
+          "How has technology changed the way people work, study, or relax?"
+        ],
+        past: [
+          "Tell me about a time when a device broke or stopped working.",
+          "Describe an experience when new technology was difficult to learn."
+        ],
+        advanced: [
+          "What are the benefits and risks of artificial intelligence becoming common in daily life?",
+          "Do you think new technology makes people more connected or more isolated?"
+        ],
+        roleplay: [
+          "Ask a friend about a device you want to buy. Ask about price, features, problems, and recommendations.",
+          "You borrowed a friend's device and damaged it. Call your friend, explain the situation, and suggest a solution."
+        ]
+      },
+      weather: {
+        label: "Weather",
+        source: "Unexpected",
+        description: [
+          "Describe the weather in your country during your favorite season.",
+          "Tell me about weather that affects your mood or daily routine."
+        ],
+        routine: [
+          "How do you usually check the weather, and how does it affect your plans?",
+          "What do people usually do when the weather suddenly changes?"
+        ],
+        comparison: [
+          "Compare summers and winters in your country.",
+          "How has the weather changed compared with the past?"
+        ],
+        past: [
+          "Tell me about a time when bad weather ruined or changed your plan.",
+          "Describe a memorable day with unusual weather."
+        ],
+        advanced: [
+          "How does extreme weather affect ordinary people and local businesses?",
+          "What should cities do to prepare for climate-related weather problems?"
+        ],
+        roleplay: [
+          "Call a friend and ask whether you should change outdoor plans because of the weather.",
+          "An outdoor event was canceled because of weather. Call the organizer and ask about refunds or rescheduling."
+        ]
+      },
+      banks: {
+        label: "Banks",
+        source: "Unexpected",
+        description: [
+          "Describe what banks are like in your country and what services people use.",
+          "Tell me about a banking app or service you know."
+        ],
+        routine: [
+          "How do people usually handle banking tasks these days?",
+          "What do you usually do when you need to send money or pay bills?"
+        ],
+        comparison: [
+          "Compare visiting a bank branch with using mobile banking.",
+          "How has banking changed because of smartphones?"
+        ],
+        past: [
+          "Tell me about a time when you had a banking problem.",
+          "Describe an experience when you had to visit a bank for an important task."
+        ],
+        advanced: [
+          "What are the advantages and risks of cashless payment systems?",
+          "How can banks protect older people or vulnerable customers from online fraud?"
+        ],
+        roleplay: [
+          "Call a bank and ask about opening an account, fees, cards, and mobile banking.",
+          "You noticed a strange charge on your account. Call the bank, explain it, and ask what to do."
+        ]
+      },
+      appointments: {
+        label: "Appointments",
+        source: "Unexpected",
+        description: [
+          "Describe how people usually make appointments in your country.",
+          "Tell me about a place where appointments are important, such as a clinic, salon, or office."
+        ],
+        routine: [
+          "What do you usually do before going to an appointment?",
+          "How do you keep track of your schedule?"
+        ],
+        comparison: [
+          "Compare making appointments by phone with making them online.",
+          "How are appointment systems today different from the past?"
+        ],
+        past: [
+          "Tell me about a time when you missed or almost missed an appointment.",
+          "Describe a time when an appointment was delayed or canceled."
+        ],
+        advanced: [
+          "Why do some appointment systems cause stress for customers?",
+          "How can businesses reduce no-shows without making customers uncomfortable?"
+        ],
+        roleplay: [
+          "Call a clinic and ask about available times, documents, costs, and parking.",
+          "You cannot make it to an appointment. Call the office, apologize, and reschedule."
+        ]
+      },
+      publicplaces: {
+        label: "Public Places",
+        source: "Unexpected",
+        description: [
+          "Describe a public place in your city where many people gather.",
+          "Tell me about the facilities and rules in a public place you often use."
+        ],
+        routine: [
+          "What do people usually do in public places on weekends?",
+          "How do you behave differently in public places compared with private spaces?"
+        ],
+        comparison: [
+          "Compare public places in large cities with those in smaller towns.",
+          "How have public places changed after major social or health events?"
+        ],
+        past: [
+          "Tell me about a memorable experience in a crowded public place.",
+          "Describe a time when you saw a problem in a public place."
+        ],
+        advanced: [
+          "What responsibilities do citizens have when using public spaces?",
+          "How can cities make public places more inclusive and comfortable for everyone?"
+        ],
+        roleplay: [
+          "Ask a staff member about rules, opening hours, facilities, and lost-and-found services in a public place.",
+          "You lost something in a public place. Talk to the staff, explain the situation, and ask for help."
+        ]
+      },
+      health: {
+        label: "Health / Hospital",
+        source: "Unexpected",
+        description: [
+          "Describe how people usually visit clinics or hospitals in your country.",
+          "Tell me about healthy habits that many people try to keep."
+        ],
+        routine: [
+          "What do you usually do when you feel sick?",
+          "How do people manage stress and health in daily life?"
+        ],
+        comparison: [
+          "Compare healthcare today with healthcare in the past.",
+          "How is going to a large hospital different from visiting a small clinic?"
+        ],
+        past: [
+          "Tell me about a time when you or someone close to you had to visit a hospital.",
+          "Describe a time when you changed your routine for health reasons."
+        ],
+        advanced: [
+          "What are the biggest health concerns for people with busy lifestyles?",
+          "Should governments spend more money on prevention rather than treatment? Explain your view."
+        ],
+        roleplay: [
+          "Call a hospital and ask about making an appointment, required documents, cost, and waiting time.",
+          "You need to change a medical appointment suddenly. Call the hospital and explain the situation."
+        ]
+      }
+    };
+
+    const state = {
+      screen: "survey",
+      questions: [],
+      index: 0,
+      startedAt: null,
+      timerId: null,
+      questionStartedAt: null,
+      questionElapsed: 0,
+      questionTimerId: null,
+      questionTimerRunning: false,
+      selectedTopics: []
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+    function sample(array, count = 1) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function one(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function buildSurvey() {
+      const grid = $("#surveyGrid");
+      grid.innerHTML = surveyGroups.map((group, groupIndex) => `
+        <div class="survey-group">
+          <h3>${group.name}</h3>
+          <div class="check-list">
+            ${group.items.map(([key, label]) => `
+              <label class="check-row">
+                <input type="${group.type}" name="survey_${groupIndex}" value="${key}" ${defaultChecked(key) ? "checked" : ""}>
+                <span>${label}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function defaultChecked(key) {
+      return ["nowork", "student_no", "live_alone", "concerts", "parks", "cafes", "music", "walking", "jogging", "hiking", "domestic", "overseas", "homevacation"].includes(key);
+    }
+
+    function getSelectedTopics() {
+      const selected = $$("#surveyGrid input:checked").map(input => input.value);
+      const mapped = selected
+        .map(key => topicAliases[key] || key)
+        .filter(key => topics[key]);
+      const unique = [...new Set(mapped)];
+      return unique.length >= 4 ? unique : [...new Set(["home", "music", "walking", "domestic", ...unique])];
+    }
+
+    function makeQuestion(topicKey, type, block, sourceOverride) {
+      const topic = topics[topicKey];
+      const text = one(topic[type]);
+      const typeLabel = {
+        description: "Description",
+        routine: "Routine / Habit",
+        comparison: "Comparison",
+        past: "Past Experience",
+        roleplay: "Role Play",
+        advanced: "Advanced Issue"
+      }[type];
+      return {
+        topicKey,
+        topic: topic.label,
+        text,
+        type,
+        typeLabel,
+        block,
+        source: sourceOverride || topic.source
+      };
+    }
+
+    function makeDifferentQuestion(topicKey, type, block, sourceOverride, previousText) {
+      const options = topics[topicKey][type].filter(text => text !== previousText);
+      if (!options.length) return makeQuestion(topicKey, type, block, sourceOverride);
+      const question = makeQuestion(topicKey, type, block, sourceOverride);
+      question.text = one(options);
+      return question;
+    }
+
+    function generateMockQuestions() {
+      const selected = sample([...new Set(getSelectedTopics())], 3);
+      const unexpectedPool = Object.keys(topics).filter(key => !selected.includes(key) && topics[key].source === "Unexpected");
+      const rolePool = Object.keys(topics).filter(key => selected.includes(key) || topics[key].source === "Unexpected");
+      const advancedPool = Object.keys(topics).filter(key => topics[key].advanced);
+      const comboTypes = [
+        ["description", "comparison", "past"],
+        ["description", "routine", "past"],
+        ["description", "comparison", "past"]
+      ];
+
+      const questions = [{
+        topic: "Self Introduction",
+        text: "Let's start the interview. Please tell me about yourself in as much detail as you can. You may talk about your background, daily life, interests, and what has been important to you recently.",
+        type: "intro",
+        typeLabel: "Warm-up",
+        block: 1,
+        source: "Fixed opener"
+      }];
+
+      selected.forEach((topicKey, idx) => {
+        comboTypes[idx].forEach(type => {
+          questions.push(makeQuestion(topicKey, type, idx + 1, "Survey"));
+        });
+      });
+
+      const roleTopic = one(rolePool);
+      const roleSource = topics[roleTopic].source === "Unexpected" ? "Unexpected role play" : "Survey role play";
+      const roleFirst = makeQuestion(roleTopic, "roleplay", 4, roleSource);
+      const roleSecond = makeDifferentQuestion(roleTopic, "roleplay", 4, roleSource, roleFirst.text);
+      questions.push(roleFirst);
+      questions.push(roleSecond);
+      questions.push(makeQuestion(roleTopic, "past", 4, "Role play follow-up"));
+
+      const advancedTopic = Math.random() > .45 ? one(unexpectedPool) : one(advancedPool);
+      const advancedSource = topics[advancedTopic].source === "Unexpected" ? "Unexpected advanced" : "Advanced";
+      const advancedFirst = makeQuestion(advancedTopic, "advanced", 5, advancedSource);
+      const advancedSecond = makeDifferentQuestion(advancedTopic, "advanced", 5, advancedSource, advancedFirst.text);
+      questions.push(advancedFirst);
+      questions.push(advancedSecond);
+
+      state.selectedTopics = selected;
+      state.questions = questions.slice(0, 15);
+      state.index = 0;
+    }
+
+    function setScreen(screen) {
+      state.screen = screen;
+      $("#surveyScreen").classList.toggle("hidden", screen !== "survey");
+      $("#assessmentScreen").classList.toggle("hidden", screen !== "assessment");
+      $("#questionScreen").classList.toggle("hidden", screen !== "question");
+      $("#resultScreen").classList.toggle("hidden", screen !== "result");
+
+      const label = {
+        survey: "Step 1 Background Survey",
+        assessment: "Step 2 Self Assessment",
+        question: `Question ${Math.min(state.index + 1, 15)} of 15`,
+        result: "Complete"
+      }[screen];
+
+      $("#stepLabel").textContent = label;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const width = state.screen === "survey" ? 8 : state.screen === "assessment" ? 16 : state.screen === "result" ? 100 : ((state.index + 1) / 15) * 100;
+      $("#progressFill").style.width = `${width}%`;
+      $$(".combo-chip").forEach((chip, index) => {
+        chip.classList.toggle("active", state.screen === "result" || currentBlock() >= index + 1);
+      });
+    }
+
+    function currentBlock() {
+      if (state.screen !== "question") return state.screen === "result" ? 5 : 0;
+      return state.questions[state.index]?.block || 0;
+    }
+
+    function renderQuestion() {
+      const question = state.questions[state.index];
+      $("#questionKicker").textContent = `Question ${state.index + 1} of 15`;
+      $("#questionTopic").textContent = question.topic;
+      $("#questionText").textContent = question.text;
+      $("#questionType").textContent = question.typeLabel;
+      $("#questionSource").textContent = question.source;
+      $("#nextBtn").textContent = state.index === state.questions.length - 1 ? "Finish" : "Next Question";
+      $("#prevBtn").disabled = state.index === 0;
+      resetQuestionTimer();
+      updateProgress();
+    }
+
+    function startTimer() {
+      state.startedAt = Date.now();
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+        $("#timerLabel").textContent = `Total ${formatSeconds(elapsed)}`;
+      }, 1000);
+    }
+
+    function formatSeconds(totalSeconds) {
+      const min = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const sec = String(totalSeconds % 60).padStart(2, "0");
+      return `${min}:${sec}`;
+    }
+
+    function updateQuestionTimerLabel() {
+      const runningMs = state.questionTimerRunning ? Date.now() - state.questionStartedAt : 0;
+      const elapsed = Math.floor((state.questionElapsed + runningMs) / 1000);
+      $("#questionTimerLabel").textContent = `Question ${formatSeconds(elapsed)}`;
+    }
+
+    function resetQuestionTimer() {
+      clearInterval(state.questionTimerId);
+      state.questionStartedAt = null;
+      state.questionElapsed = 0;
+      state.questionTimerRunning = false;
+      $("#questionTimerBtn").textContent = "Start Q Timer";
+      updateQuestionTimerLabel();
+    }
+
+    function toggleQuestionTimer() {
+      if (state.questionTimerRunning) {
+        state.questionElapsed += Date.now() - state.questionStartedAt;
+        state.questionStartedAt = null;
+        state.questionTimerRunning = false;
+        clearInterval(state.questionTimerId);
+        $("#questionTimerBtn").textContent = "Resume Q Timer";
+        updateQuestionTimerLabel();
+        return;
+      }
+
+      state.questionStartedAt = Date.now();
+      state.questionTimerRunning = true;
+      $("#questionTimerBtn").textContent = "Pause Q Timer";
+      clearInterval(state.questionTimerId);
+      state.questionTimerId = setInterval(updateQuestionTimerLabel, 250);
+      updateQuestionTimerLabel();
+    }
+
+    function moveQuestion(delta) {
+      const nextIndex = state.index + delta;
+      if (nextIndex < 0) return;
+      if (nextIndex >= state.questions.length) {
+        finishMock();
+        return;
+      }
+      state.index = nextIndex;
+      renderQuestion();
+    }
+
+    function finishMock() {
+      clearInterval(state.timerId);
+      resetQuestionTimer();
+      const topicText = state.selectedTopics.map(key => topics[key].label).join(", ");
+      const unexpectedCount = state.questions.filter(q => String(q.source).includes("Unexpected")).length;
+      $("#summaryBox").innerHTML = `
+        <strong>Generated survey topics:</strong> ${topicText}<br>
+        <strong>Unexpected prompts included:</strong> ${unexpectedCount}<br>
+        <strong>Tip:</strong> 6-6에서는 비교, 과거 경험, 사회적 이슈 질문에서 답변을 길게 확장하는 연습이 특히 중요합니다.
+      `;
+      setScreen("result");
+    }
+
+    function populatePracticeTopics() {
+      const select = $("#practiceTopic");
+      select.innerHTML = `<option value="random">Random topic</option>` + Object.entries(topics)
+        .sort((a, b) => a[1].label.localeCompare(b[1].label))
+        .map(([key, topic]) => `<option value="${key}">${topic.label} (${topic.source})</option>`)
+        .join("");
+    }
+
+    function generatePracticeQuestion() {
+      const topicValue = $("#practiceTopic").value;
+      const typeValue = $("#practiceType").value;
+      const topicKey = topicValue === "random" ? one(Object.keys(topics)) : topicValue;
+      const availableTypes = typeValue === "any"
+        ? ["description", "routine", "comparison", "past", "roleplay", "advanced"]
+        : [typeValue];
+      const type = one(availableTypes.filter(item => topics[topicKey][item]?.length));
+      const question = makeQuestion(topicKey, type, 0, topics[topicKey].source);
+      $("#practiceKicker").textContent = `${question.source} Topic Drill`;
+      $("#practiceTopicLabel").textContent = question.topic;
+      $("#practiceQuestionText").textContent = question.text;
+      $("#practiceQuestionType").textContent = question.typeLabel;
+    }
+
+    function showReview() {
+      const review = state.questions.map((question, index) =>
+        `Q${index + 1}. [${question.topic} · ${question.typeLabel}] ${question.text}`
+      ).join("<br><br>");
+      $("#summaryBox").innerHTML = review;
+      setScreen("result");
+    }
+
+    function bindEvents() {
+      $$(".mode-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          $$(".mode-tab").forEach(item => item.classList.remove("active"));
+          tab.classList.add("active");
+          const mode = tab.dataset.mode;
+          $("#mockView").classList.toggle("active", mode === "mock");
+          $("#practiceView").classList.toggle("active", mode === "practice");
+          if (mode === "practice") generatePracticeQuestion();
+        });
+      });
+
+      $("#surveyScreen").addEventListener("change", () => {
+        const count = getSelectedTopics().length;
+        $("#stepLabel").textContent = `Step 1 Background Survey · ${count} selected`;
+      });
+
+      $("#surveyScreen").insertAdjacentHTML("beforeend", `
+        <div class="actions" style="margin-top: 18px;">
+          <button class="btn btn-primary" type="button" id="surveyNext">Next</button>
+        </div>
+      `);
+
+      $("#assessmentScreen").insertAdjacentHTML("beforeend", `
+        <div class="actions" style="margin-top: 18px;">
+          <button class="btn btn-secondary" type="button" id="assessmentBack">Back</button>
+          <button class="btn btn-primary" type="button" id="startMock">Begin Test</button>
+        </div>
+      `);
+
+      $("#surveyNext").addEventListener("click", () => setScreen("assessment"));
+      $("#assessmentBack").addEventListener("click", () => setScreen("survey"));
+      $("#startMock").addEventListener("click", () => {
+        generateMockQuestions();
+        setScreen("question");
+        renderQuestion();
+        $("#timerLabel").textContent = "Total 00:00";
+        startTimer();
+      });
+      $("#prevBtn").addEventListener("click", () => moveQuestion(-1));
+      $("#questionTimerBtn").addEventListener("click", toggleQuestionTimer);
+      $("#nextBtn").addEventListener("click", () => {
+        if (state.index >= state.questions.length - 1) {
+          finishMock();
+          return;
+        }
+        moveQuestion(1);
+      });
+      $("#skipBtn").addEventListener("click", () => {
+        if (state.index >= state.questions.length - 1) {
+          finishMock();
+          return;
+        }
+        moveQuestion(1);
+      });
+      $("#restartBtn").addEventListener("click", () => {
+        clearInterval(state.timerId);
+        resetQuestionTimer();
+        $("#timerLabel").textContent = "Total 00:00";
+        setScreen("survey");
+      });
+      $("#newSetBtn").addEventListener("click", () => {
+        generateMockQuestions();
+        setScreen("question");
+        renderQuestion();
+        $("#timerLabel").textContent = "Total 00:00";
+        startTimer();
+      });
+      $("#reviewBtn").addEventListener("click", showReview);
+      $("#practiceGenerate").addEventListener("click", generatePracticeQuestion);
+      $("#practiceNext").addEventListener("click", generatePracticeQuestion);
+      $("#practiceTopic").addEventListener("change", generatePracticeQuestion);
+      $("#practiceType").addEventListener("change", generatePracticeQuestion);
+    }
+
+    buildSurvey();
+    populatePracticeTopics();
+    bindEvents();
+    setScreen("survey");
+    generatePracticeQuestion();
+  </script>
+</body>
+</html>

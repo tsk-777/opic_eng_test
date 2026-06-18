@@ -838,6 +838,7 @@
                     <span>Question text only · Speak aloud on your own</span>
                   </div>
                   <div class="actions">
+                    <button class="btn btn-secondary" type="button" id="regenerateBtn">Reset Mock</button>
                     <button class="btn btn-secondary" type="button" id="restartBtn">Restart</button>
                     <button class="btn btn-secondary" type="button" id="prevBtn">Previous</button>
                     <button class="btn btn-secondary" type="button" id="questionTimerBtn">Start Q Timer</button>
@@ -1075,7 +1076,7 @@
       teacher: "school",
       nowork: "home",
       student_yes: "school",
-      student_no: "work",
+      student_no: "home",
       live_alone: "home",
       live_roommate: "home",
       live_family: "family",
@@ -1091,13 +1092,13 @@
       realitytv: "movies",
       homeworkhelp: "school",
       homeimprovement: "home",
-      carmaintenance: "technology",
-      volunteer: "publicplaces",
-      sns: "internet",
+      carmaintenance: "carmaintenance",
+      volunteer: "volunteer",
+      sns: "sns",
       cookingtv: "cooking",
       readchild: "reading",
       groupsinging: "music",
-      drawing: "publicplaces",
+      drawing: "reading",
       gardening: "home",
       dancelesson: "music",
       sewing: "home",
@@ -2061,6 +2062,62 @@
           "You borrowed a friend's device and damaged it. Call your friend, explain the situation, and suggest a solution."
         ]
       },
+      geography: {
+        label: "Geography",
+        source: "Unexpected",
+        description: [
+          "Describe the geography of your country or region. Talk about mountains, rivers, coastlines, or major cities.",
+          "Tell me about a place in your country that is famous for its natural features."
+        ],
+        routine: [
+          "How do people usually travel between different regions in your country?",
+          "What do people usually do when they visit a famous natural area?"
+        ],
+        comparison: [
+          "Compare living in a mountainous or rural area with living in a large city.",
+          "How is the geography of your country different from that of another country you know?"
+        ],
+        past: [
+          "Tell me about a time when you visited a place with memorable scenery.",
+          "Describe an experience when the location or geography of a place affected your plan."
+        ],
+        advanced: [
+          "How does geography influence people's lifestyles, jobs, or transportation choices?",
+          "What problems can occur when cities expand into natural areas?"
+        ],
+        roleplay: [
+          "Ask a local guide about a region's geography, transportation, safety, and best viewpoints.",
+          "You planned to visit a natural landmark, but the route is closed. Call a travel office and ask for alternatives."
+        ]
+      },
+      holidays: {
+        label: "Holidays",
+        source: "Unexpected",
+        description: [
+          "Describe an important holiday in your country. What do people usually do, eat, or prepare?",
+          "Tell me about the atmosphere in your city or home during a major holiday."
+        ],
+        routine: [
+          "What is your usual routine during a holiday period?",
+          "How do people prepare for holidays in your country?"
+        ],
+        comparison: [
+          "Compare how holidays were celebrated in the past with how they are celebrated now.",
+          "How are family holidays different from public festivals or national holidays?"
+        ],
+        past: [
+          "Tell me about a memorable holiday you spent with family or friends.",
+          "Describe a time when a holiday plan changed unexpectedly."
+        ],
+        advanced: [
+          "Some people feel stressed during holidays because of travel, money, or family expectations. What is your opinion?",
+          "How do holidays affect businesses, transportation, and local communities?"
+        ],
+        roleplay: [
+          "Call a restaurant to make a holiday reservation. Ask about opening hours, menus, prices, and seating.",
+          "You cannot attend a holiday gathering you promised to join. Call your relative or friend, explain why, and suggest another plan."
+        ]
+      },
       weather: {
         label: "Weather",
         source: "Unexpected",
@@ -2203,6 +2260,106 @@
       }
     };
 
+    Object.assign(topics, {
+      sns: makeSurveyTopic(
+        "SNS",
+        "using social media, posting updates, following people, and sharing photos or short messages online",
+        "social media habits",
+        "your online privacy, reputation, or the way people communicate"
+      ),
+      carmaintenance: makeSurveyTopic(
+        "Car Maintenance",
+        "taking care of a car, checking basic parts, washing it, or visiting a repair shop",
+        "car care",
+        "repair costs, safety, or the role of cars in daily life"
+      ),
+      volunteer: makeSurveyTopic(
+        "Volunteer Work",
+        "helping other people, joining a community project, or doing unpaid work for a cause",
+        "volunteer activities",
+        "why people volunteer and how communities benefit from it"
+      )
+    });
+
+    delete topics.publicplaces;
+
+    const extraUnexpectedTopics = {
+      haircuts: ["Haircuts / Barbershop", "getting a haircut or visiting a salon", "appointment times, prices, styles, and waiting"],
+      furniture: ["Furniture", "buying, moving, arranging, or repairing furniture", "delivery, size, comfort, and home layout"],
+      appliances: ["Home Appliances", "using, buying, or fixing appliances at home", "breakdowns, warranty, energy use, and repair service"],
+      hotelsunexpected: ["Hotels", "staying at or making reservations for a hotel", "room types, service, price, facilities, and problems"],
+      languageschool: ["Language School", "taking classes at a language school or training center", "courses, schedules, levels, teachers, and fees"],
+      industry: ["Industry / Company", "major industries or companies in your country", "products, jobs, technology, and economic changes"],
+      transportationunexpected: ["Transportation", "using transportation systems in daily life", "routes, delays, costs, convenience, and problems"],
+      phone: ["Phones", "using phones and mobile services", "features, apps, plans, repair, and communication habits"]
+    };
+
+    Object.entries(extraUnexpectedTopics).forEach(([key, [label, situation, details]]) => {
+      topics[key] = makeUnexpectedTopic(label, situation, details);
+    });
+
+    function makeSurveyTopic(label, situation, habit, issue) {
+      return {
+        label,
+        source: "Survey",
+        description: [
+          `Tell me about ${situation}. Describe what it is like and why people do it.`,
+          `Describe a place, person, or object connected to ${habit}. Give me as many details as you can.`
+        ],
+        routine: [
+          `What do you usually do when it comes to ${habit}? Walk me through your routine.`,
+          `How do people around you usually deal with ${habit} in everyday life?`
+        ],
+        comparison: [
+          `Compare your habits related to ${habit} now with the past. What has changed?`,
+          `How is ${habit} different for younger people and older people?`
+        ],
+        past: [
+          `Tell me about a memorable experience you had related to ${habit}.`,
+          `Describe a time when something unexpected happened while dealing with ${habit}.`
+        ],
+        advanced: [
+          `What is an important issue related to ${issue}? Explain your opinion with examples.`,
+          `How do you think ${habit} will change in the future?`
+        ],
+        roleplay: [
+          `You need information related to ${habit}. Call someone and ask three or four detailed questions.`,
+          `A problem came up related to ${habit}. Call the right person, explain the issue, and suggest a solution.`
+        ]
+      };
+    }
+
+    function makeUnexpectedTopic(label, situation, details) {
+      return {
+        label,
+        source: "Unexpected",
+        description: [
+          `Describe ${situation}. Include details about ${details}.`,
+          `Tell me about a place or service related to ${situation}. What do people usually see or do there?`
+        ],
+        routine: [
+          `What do people usually do when they deal with ${situation}?`,
+          `Walk me through the steps someone might follow for ${situation}.`
+        ],
+        comparison: [
+          `Compare how people handled ${situation} in the past with how they handle it today.`,
+          `How is dealing with ${situation} online or by phone different from doing it in person?`
+        ],
+        past: [
+          `Tell me about a memorable experience related to ${situation}.`,
+          `Describe a time when there was a problem with ${situation} and explain what happened.`
+        ],
+        advanced: [
+          `What is a common problem related to ${situation}, and how should people or organizations solve it?`,
+          `How does ${situation} affect people's daily lives, money, time, or stress?`
+        ],
+        roleplay: [
+          `Call a person or office related to ${situation}. Ask about ${details}.`,
+          `You have a problem related to ${situation}. Explain the situation and ask for a solution.`
+        ]
+      };
+    }
+
     const state = {
       screen: "survey",
       questions: [],
@@ -2250,7 +2407,23 @@
     }
 
     function defaultChecked(key) {
-      return ["nowork", "student_no", "live_alone", "concerts", "parks", "cafes", "music", "walking", "jogging", "hiking", "domestic", "overseas", "homevacation"].includes(key);
+      return [
+        "nowork",
+        "student_no",
+        "live_alone",
+        "movies",
+        "tv",
+        "music",
+        "parks",
+        "walking",
+        "jogging",
+        "hiking",
+        "cycling",
+        "gym",
+        "domestic",
+        "overseas",
+        "homevacation"
+      ].includes(key);
     }
 
     function getSelectedTopics() {
@@ -2295,8 +2468,6 @@
     function generateMockQuestions() {
       const selected = sample([...new Set(getSelectedTopics())], 3);
       const unexpectedPool = Object.keys(topics).filter(key => !selected.includes(key) && topics[key].source === "Unexpected");
-      const rolePool = Object.keys(topics).filter(key => selected.includes(key) || topics[key].source === "Unexpected");
-      const advancedPool = Object.keys(topics).filter(key => topics[key].advanced);
       const comboTypes = [
         ["description", "comparison", "past"],
         ["description", "routine", "past"],
@@ -2318,16 +2489,17 @@
         });
       });
 
-      const roleTopic = one(rolePool);
-      const roleSource = topics[roleTopic].source === "Unexpected" ? "Unexpected role play" : "Survey role play";
+      const unexpectedSets = sample(unexpectedPool, 2);
+      const roleTopic = unexpectedSets[0];
+      const roleSource = "Unexpected role play";
       const roleFirst = makeQuestion(roleTopic, "roleplay", 4, roleSource);
       const roleSecond = makeDifferentQuestion(roleTopic, "roleplay", 4, roleSource, roleFirst.text);
       questions.push(roleFirst);
       questions.push(roleSecond);
-      questions.push(makeQuestion(roleTopic, "past", 4, "Role play follow-up"));
+      questions.push(makeQuestion(roleTopic, "past", 4, "Unexpected follow-up"));
 
-      const advancedTopic = Math.random() > .45 ? one(unexpectedPool) : one(advancedPool);
-      const advancedSource = topics[advancedTopic].source === "Unexpected" ? "Unexpected advanced" : "Advanced";
+      const advancedTopic = unexpectedSets[1] || one(unexpectedPool);
+      const advancedSource = "Unexpected advanced";
       const advancedFirst = makeQuestion(advancedTopic, "advanced", 5, advancedSource);
       const advancedSecond = makeDifferentQuestion(advancedTopic, "advanced", 5, advancedSource, advancedFirst.text);
       questions.push(advancedFirst);
@@ -2442,6 +2614,16 @@
       renderQuestion();
     }
 
+    function regenerateCurrentMock() {
+      clearInterval(state.timerId);
+      resetQuestionTimer();
+      generateMockQuestions();
+      setScreen("question");
+      renderQuestion();
+      $("#timerLabel").textContent = "Total 00:00";
+      startTimer();
+    }
+
     function finishMock() {
       clearInterval(state.timerId);
       resetQuestionTimer();
@@ -2527,6 +2709,7 @@
       });
       $("#prevBtn").addEventListener("click", () => moveQuestion(-1));
       $("#questionTimerBtn").addEventListener("click", toggleQuestionTimer);
+      $("#regenerateBtn").addEventListener("click", regenerateCurrentMock);
       $("#nextBtn").addEventListener("click", () => {
         if (state.index >= state.questions.length - 1) {
           finishMock();
